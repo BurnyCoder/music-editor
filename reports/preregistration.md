@@ -1,0 +1,7 @@
+# Protocol before implementation · 24 December 2026
+
+**Hypothesis.** Rendering an imported performance in several editors and making a pitch-only change preserves all other supported event times. Primary outcome is the count of unintended absolute event tick discrepancies in a fresh MIDI read. Any discrepancy fails. An unwanted note, missing controller, altered source file, stale recovery overwrite, audible muted track or offline dependency also blocks release until fixed or disclosed.
+
+Compare an untouched import, a pitch edit and a deliberately rounded control on an isolated off-grid event. Check start and end, note strength, channel, program, sustain, bends, tempo, meter and end time. Use integer ticks and compare tracks sorted by event order with Mido independently. Check a user-supplied local file in isolation. Record only aggregate pass or failure information outside the local workspace. Test Type 0 separately with channel splitting.
+
+Exercise silent startup, isolated instrument audition, mute and solo on shared channels, pan, master gain, keyboard focus loss, layouts, both locales, linked patterns, saved drafts, changed files and a fresh Windows install. Inspect a screenshot and the process logs. Compare normal playback with a muted control. Record unsupported cases, runtime errors and post hoc fixes. These are deterministic conformance checks, not a population sample. No p-values, extrapolation or superiority claims.

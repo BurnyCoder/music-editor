@@ -1,0 +1,5 @@
+# Engineering references
+
+Use [Standard MIDI Files](https://midi.org/standard-midi-files) with [midi-file](https://github.com/carter-thaxton/midi-file) and cross-check through [Mido](https://mido.readthedocs.io/en/stable/files/midi.html). Accumulate ticks from each track separately. A MIDI channel can be shared by tracks. A Type 0 file can carry several channels. Preserve the ordering of control and program changes. A note-on of zero velocity is a release. Tempo is microseconds per quarter note.
+
+Use the [Web Audio rendering clock](https://www.w3.org/TR/webaudio-1.0/), [physical keyboard codes](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code), [Electron isolation](https://www.electronjs.org/docs/latest/tutorial/security) and an [offline NSIS target](https://www.electron.build/docs/nsis/). [Playwright Electron](https://playwright.dev/docs/api/class-electron) and real native dialog checks cover different boundaries. Local recovery checks path and file content because [Windows IDs can be reused](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/ns-fileapi-by_handle_file_information).

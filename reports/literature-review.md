@@ -1,0 +1,5 @@
+# Performance and notation
+
+[Nakamura et al., SMC 2016](https://eita-nakamura.github.io/articles/Nakamura_etal_RhythmTranscriptionOfPolyphonicMIDIPerformances_SMC2016.pdf) model two voices with shared tempo. Their rhythm correction evaluation favors separate voices on polyrhythm and finds a slight advantage for a simpler method on ordinary polyphony. They also report mismatched voice lengths and incomplete rhythmic groups. Their objective is score inference. Our much narrower question is whether changing the display corrupts the original performance. We make no inference accuracy claim and train no model.
+
+[Logic Pro display quantization](https://support.apple.com/en-lb/guide/logicpro/lgcp8535e072/10.7/mac/11.0) is the relevant interface precedent. Keep integer event coordinates and round only drawing positions. Check the saved file independently after changing pitch. [MuseScore export guidance](https://handbook.musescore.org/file-management/file-export) explains why MIDI cannot be expected to preserve printed layout.

@@ -1,0 +1,8 @@
+[project]
+name = "music-editor-checks"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "mido>=1.3.3",
+    "playwright>=1.66.1",
+]
