@@ -9,7 +9,7 @@ if not destination.is_relative_to(Path("scratch").resolve()) or destination.suff
     raise ValueError("Isolated path required")
 picker = Desktop(backend="win32").window(process=pid, class_name="#32770", visible_only=True)
 picker.wait("ready", timeout=12)
-# The standard file name combo is control 1148 in Windows Common Item Dialogs.
+# Let the common dialog initialize. Use the sole visible filename edit control.
 time.sleep(.4)
 edits = [c for c in picker.descendants(class_name="Edit") if c.is_visible()]
 if len(edits) != 1:
