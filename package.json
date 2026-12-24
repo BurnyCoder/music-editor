@@ -33,10 +33,13 @@
     ],
     "win": {
       "target": "nsis",
-      "signAndEditExecutable": false,
+      "signExecutable": false,
+      "icon": "assets/icon.ico",
       "artifactName": "Notara-Studio-Setup-${version}.${ext}"
     },
     "nsis": {
+      "installerLanguages": ["en_US", "cs_CZ"],
+      "displayLanguageSelector": true,
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,

@@ -50,7 +50,7 @@ function Divider({bottom=false,height}:{bottom?:boolean,height:number}){
   const ratio=p.ratio
   startDrag(ev,(_,dy)=>{
    if(bottom)p.ratio=clamp(ratio+dy/size,.2,.8)
-   else p.height=clamp(height+dy,108,size-185)
+   else p.height=clamp(height+dy,108,size-185)-(p.layout==='tracks'?110:p.layout==='score'?-112:0)
    e.changed()
   })
  }}><i/></div>
@@ -64,7 +64,8 @@ function App(){
  const dock=p.dock==='keys'?138:p.dock==='mix'?190:0
  const room=height-165-dock
  const split=p.layout==='split'&&p.tab!=='steps'
- const top=clamp(p.height+(p.layout==='tracks'?110:p.layout==='score'?-112:0),106,Math.max(108,room-(split?275:175)))
+ const minEditors=split?(e.t.kind==='drums'?376:336):205
+ const top=clamp(p.height+(p.layout==='tracks'?110:p.layout==='score'?-112:0),106,Math.max(108,room-minEditors))
  const drum=e.t.kind==='drums'
  return <div id="studio" style={{'--side':p.side+'px','--upper':top+'px','--dock':dock+'px'} as CSSProperties} onContextMenu={v=>v.preventDefault()}>
  <Header/>

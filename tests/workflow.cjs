@@ -31,7 +31,7 @@ async function run(){
  check('Fresh startup with four parts',await page.locator('.track').count()===4)
  const sheet=find('.sheetarea')
  const box=await sheet.boundingBox()
- await page.mouse.click(box.x+box.width*.125,box.y+74)
+ await page.mouse.click(box.x+box.width*.125,box.y+box.height/2)
  check('Staff entry appears in roll',await page.locator('[data-roll]').count()===1)
  const pitch=Number(await find('[data-score]').getAttribute('data-score'))
  await page.keyboard.press('ArrowUp')
