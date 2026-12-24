@@ -47,8 +47,8 @@ function Staff({t}:{t:Track}){
  const [ghost,preview]=useState<{pos:number,pitch:number}|null>(null)
  const center=3
  const ys=notes.map(n=>line(n.pitch,t.kind,p.flat))
- const top=clamp(74+Math.max(0,Math.max(center,...ys)-5)*10,74,470)
- const bottom=clamp(74+Math.max(0,1-Math.min(center,...ys))*10,74,470)
+ const top=clamp(60+Math.max(0,ys.reduce((a,b)=>Math.max(a,b),center)-5)*10,60,470)
+ const bottom=clamp(60+Math.max(0,1-ys.reduce((a,b)=>Math.min(a,b),center))*10,60,470)
  const y=(pitch:number)=>top+(center-line(pitch,t.kind,p.flat))*10
  const position=(ev:PE<HTMLDivElement>)=>({pos:Math.min(e.right-1,grid(tickAt(ev),e.unit)),pitch:linePitch(center-Math.round((ev.clientY-ev.currentTarget.getBoundingClientRect().top-top)/5)/2,t.kind)})
  const clef=t.kind==='bass'?'\ue062':t.kind==='drums'?'\ue069':'\ue050'
@@ -103,8 +103,22 @@ function Staff({t}:{t:Track}){
 }
 export function Score(){
  const {p}=e
+ const body=useRef<HTMLDivElement>(null)
+ // Keep the selected staff visible when another panel changes the available height.
+ useLayoutEffect(()=>{
+  const v=body.current!
+  const center=()=>{
+   const staff=v.querySelector<HTMLElement>('.current')
+   if(!staff)return
+   const target=staff.querySelector<HTMLElement>('.picked')??staff.querySelector<HTMLElement>('.stafflines')!
+   const r=target.getBoundingClientRect(),box=v.getBoundingClientRect()
+   if(r.top<box.top+4||r.bottom>box.bottom-4||p.layout!=='score')v.scrollTop+=(r.top+r.bottom-box.top-box.bottom)/2
+  }
+  const observer=new ResizeObserver(center);observer.observe(v);center()
+  return ()=>observer.disconnect()
+ },[p.track,p.layout,p.note,e.note?.pitch,p.first])
  return <div className="scorepanel subpanel"><div className="caption"><Music2 size={15}/>{e.l('Sheet music','Notový zápis')}<div className="push"/><span>{e.name(e.t)}</span></div>
- <div className="scorebody">{(p.layout==='score'?e.parts:[e.t]).map(t=><Staff t={t} key={t.id}/>)}</div></div>
+ <div className="scorebody" ref={body}>{(p.layout==='score'?e.parts:[e.t]).map(t=><Staff t={t} key={t.id}/>)}</div></div>
 }
 export function Roll(){
  const {p,t,l}=e
@@ -112,6 +126,15 @@ export function Roll(){
  const notes=e.notes().filter(n=>n.start<e.right&&n.start+n.len>=e.left)
  const center=notes[0]?.pitch??(t.kind==='bass'?40:t.kind==='drums'?40:64)
  useLayoutEffect(()=>{const v=viewport.current!;v.scrollTop=(127-center)*20-v.clientHeight/2+10},[t.id,t.kind])
+ useLayoutEffect(()=>{
+  const v=viewport.current!
+  const reveal=()=>{
+   const pitch=e.note?.pitch??center,offset=(127-pitch)*20
+   if(offset<v.scrollTop||offset+20>v.scrollTop+v.clientHeight)v.scrollTop=offset-v.clientHeight/2+10
+  }
+  const observer=new ResizeObserver(reveal);observer.observe(v);reveal()
+  return ()=>observer.disconnect()
+ },[p.note,e.note?.pitch,t.id,p.first])
  const [draft,setDraft]=useState<{start:number,pitch:number,len:number}|null>(null)
  function draw(ev:PE<HTMLDivElement>){
   if(ev.button!==0)return
