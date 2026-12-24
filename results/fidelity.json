@@ -1,0 +1,20 @@
+[
+  {
+    "case": "unchanged",
+    "events": 11,
+    "drift": 0,
+    "maxTicks": 0
+  },
+  {
+    "case": "pitch",
+    "events": 11,
+    "drift": 0,
+    "maxTicks": 0
+  },
+  {
+    "case": "rounded",
+    "events": 11,
+    "drift": 2,
+    "maxTicks": 3
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "when": "2026-12-24T14:45:55.397Z",
+  "installed": true,
+  "checks": [
+    "QWERTZ labels with physical KeyY input",
+    "Tempo field isolates keyboard input",
+    "Czech toolbar widths at minimum window",
+    "Czech layouts at minimum window",
+    "Staff remains visible with mixer",
+    "Authorized local file produces a nonzero master signal",
+    "Stop returns meter to zero"
+  ]
+}

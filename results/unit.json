@@ -1,0 +1,16 @@
+{
+  "when": "2026-12-24T14:42:28.582Z",
+  "node": "v24.22.1",
+  "checks": [
+    "Each real instrument renders, then mute and solo suppress the correct path",
+    "Pitch edit keeps leading rest, velocities, tempo, end, controller and PPQ",
+    "Meter changes and timing math use the original beat unit",
+    "Invalid MIDI fails without creating a song",
+    "Splitting through one note does not add an attack",
+    "Linked copy responds to edit until it is detached",
+    "Staff hit targets invert VexFlow positions in treble and bass",
+    "Seek restores pedal-held key and stop at pedal release",
+    "Type 0 channels become separate parts with exact simultaneous positions",
+    "Restore a mix, relink a moved file, distinguish a rewritten source and keep the draft"
+  ]
+}

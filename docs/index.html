@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notara Studio · MIDI for Windows</title>
+<meta name="description" content="Edit a MIDI performance on the staff and piano roll. Arrange and mix it offline. English and Czech.">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Segoe UI",system-ui,sans-serif;color:#eef0fa;background:#10121a}
+main{width:min(1120px,91vw);margin:auto}nav,.group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav{padding:24px 0;border-bottom:1px solid #2c3041}nav b{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:20px;letter-spacing:-.7px}
+a{color:#c3b4ff;text-underline-offset:4px}nav a{text-decoration:none}h1{font-size:clamp(35px,5.4vw,70px);letter-spacing:-.055em;line-height:1.04;margin:18px 0}h2{font-size:clamp(22px,3vw,34px);line-height:1.2;letter-spacing:-.035em;margin:12px 0}
+p{color:#b4bdce;max-width:70ch;margin:12px 0 24px}header{padding:6% 0 4%}
+small{font-size:13px;letter-spacing:.04em;color:#74e4c4}
+button,.action,select{cursor:pointer;border:none;background:#242a3b;color:#e5e9f9;border-radius:8px;font:inherit;font-weight:600;padding:8px 15px}
+button[aria-pressed=true],.action{background:#bca9ff;color:#201639;text-decoration:none}
+button:hover,a:hover{filter:brightness(1.15)}
+figure{margin:0;min-width:0}figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #36384a}
+figcaption{margin-top:11px;font-size:14px;color:#a6aec2}
+section{padding:5.5% 0;border-bottom:1px solid #343744}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:4%}
+article{min-width:0}.box{background:#1b1f2c;border-radius:18px;padding:24px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+.band{border-radius:8px;overflow:hidden;height:12px;background:#313646}
+#bar{height:100%;background:#ffab76;transition:width .25s ease}
+#output{font-size:20px;color:#e6e9ff}
+summary{cursor:pointer;padding:9px 0;font-weight:600}li{font-size:14px;color:#bac2d5}
+footer{padding:32px 0 60px;overflow-wrap:anywhere}
+@media(max-width:700px){.cols{gap:20px}nav{gap:9px;font-size:14px}nav b{width:100%}.group{gap:10px}section{padding:32px 0}}
+</style></head>
+<body><main>
+<nav><b><svg width="26" height="26" viewBox="0 0 36 36"><path d="M4 23V13M11 29V6L25 29V6M32 13V23" stroke="#bca9ff" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Notara Studio</b>
+<a href="https://github.com/BurnyCoder/music-editor/blob/main/docs/guide.md">English guide</a>
+<a href="https://github.com/BurnyCoder/music-editor/blob/main/docs/prirucka.md" lang="cs">Česká příručka</a>
+<a href="https://github.com/BurnyCoder/music-editor">GitHub ↗</a></nav>
+<header><small>Windows x64 &nbsp; / &nbsp; English + Čeština</small><h1>One performance.<br>Two ways to edit the notes.</h1>
+<p>Write on the staff, refine timing in the piano roll and arrange patterns on a timeline. Play piano, keyboard, drums and bass offline. Your music stays on your computer.</p>
+<div class="group"><a class="action" id="download" href="https://github.com/BurnyCoder/music-editor/releases/latest">Download for Windows ↓</a><span id="build"></span></div>
+<p style="font-size:14px;margin-bottom:0">Unsigned installer · MIDI files only · No songs included</p>
+</header>
+<figure><img id="shot" src="workspace.png" alt="Notara Studio with four empty tracks above the score and piano roll"><figcaption class="group"><button id="en" aria-pressed="true">English</button><button id="cs" aria-pressed="false">Česky</button><span id="caption">Blank workspace · Split view</span></figcaption></figure>
+<section class="cols"><article><small>01 / EDIT</small><h2>Hear a change</h2><p>Select a track. Click the staff to place a note and drag it in the piano roll. Both editors update together. Enter notes with a computer keyboard or the onscreen pads.</p></article>
+<article><small>02 / ARRANGE</small><h2>Edit repeats together</h2><p>Repeat links a pattern across bars. Make unique separates one copy. Balance the parts with volume, stereo pan, mute and solo.</p></article>
+<article><small>03 / SAVE</small><h2>Pick up where you left off</h2><p>MIDI carries notes and timing to another computer. A local draft keeps your mix, pattern links, unsaved edits and workspace on this PC.</p></article></section>
+<section class="cols"><article><small>VERIFICATION / MIDI</small><h2>Does a pitch edit move the note?</h2>
+<p>We measured the saved events using a second MIDI reader. Switch to the rounded control to see how the check detects a timing error. A tick is a unit of time within a beat.</p>
+<a href="paper.pdf">Read the engineering report ↗</a></article>
+<article class="box"><label for="case">Test case</label> <select id="case"><option value="1">Pitch change</option><option value="0">Untouched copy</option><option value="2">Rounded control</option></select>
+<div aria-live="polite"><div class="line"><strong id="output"></strong></div><div class="band"><div id="bar"></div></div><p id="detail"></p></div></article></section>
+<section><small>RELEASE CHECKS</small><h2>What was tested on Windows</h2><p>Expand a group for the checks recorded in this build. The installed workflow repeats many development checks. These are individual checks on one machine.</p><div id="groups"></div></section>
+<footer><a href="https://github.com/BurnyCoder/music-editor/blob/main/reports/reviews/implementation.md">Known limitations</a> &nbsp; · &nbsp; <a href="https://www.schristiancollins.com/generaluser.php">GeneralUser GS by S. Christian Collins</a>
+<p id="hash"></p></footer>
+</main><script src="data.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+for(const lang of ['en','cs'])el(lang).onclick=()=>{
+ const cz=lang==='cs'
+ el('shot').src=cz?'bici.png':'workspace.png'
+ el('shot').alt=cz?'Bicí v českém rozhraní Notara Studio':'Blank Notara Studio workspace'
+ el('caption').textContent=cz?'Notový zápis a pady · Jediný zkušební úhoz':'Blank workspace · Split view'
+ for(const key of ['cs','en'])el(key).setAttribute('aria-pressed',String(key===lang))
+}
+el('build').textContent='v'+report.version+' · '+(report.pkg.bytes/1e6).toFixed(1)+' MB'
+el('download').href='https://github.com/BurnyCoder/music-editor/releases/download/v'+report.version+'/'+report.pkg.installer
+el('hash').textContent='SHA-256 · '+report.pkg.sha256
+function draw(){
+ const row=report.rows[+el('case').value]
+ el('output').textContent=row.drift+' of '+row.events+' events shifted'
+ el('bar').style.width=100*row.drift/row.events+'%'
+ el('detail').textContent='Largest timing change · '+row.maxTicks+' ticks. '+(row.drift?'The control intentionally shifts both the start and release.':'All event times matched the reference.')
+}
+el('case').onchange=draw;draw()
+for(const [title,checks] of Object.entries(report.groups)){
+ const box=document.createElement('details'),head=document.createElement('summary'),list=document.createElement('ul')
+ head.textContent=title+' · '+checks.length+' passed'
+ for(const text of checks){const li=document.createElement('li');li.textContent=text;list.append(li)}
+ box.append(head,list);el('groups').append(box)
+}
+</script></body></html>

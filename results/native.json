@@ -1,0 +1,9 @@
+{
+  "when": "2026-12-24T14:45:32.823Z",
+  "installed": true,
+  "checks": [
+    "Windows Save As",
+    "Windows Open",
+    "Czech file name"
+  ]
+}
