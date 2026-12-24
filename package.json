@@ -13,7 +13,8 @@
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "package": "npm run build && electron-builder --win nsis --x64",
     "verify": "node tests/workflow.cjs",
-    "report": "uv run python scripts/report.py"
+    "report": "uv run python scripts/report.py",
+    "prepare": "node node_modules/electron/install.js"
   },
   "build": {
     "appId": "cz.hypercurious.notarastudio",
@@ -60,5 +61,6 @@
     "spessasynth_core": "^4.4.16",
     "typescript": "^7.1.2",
     "vexflow": "^5.12.0"
-  }
+  },
+  "type": "module"
 }
