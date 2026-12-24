@@ -1,0 +1,64 @@
+{
+  "name": "notara-studio",
+  "productName": "Notara Studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline Windows MIDI workstation for score and piano roll editing",
+  "author": "Hypercurious Lab",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "package": "npm run build && electron-builder --win nsis --x64",
+    "verify": "node tests/workflow.cjs",
+    "report": "uv run python scripts/report.py"
+  },
+  "build": {
+    "appId": "cz.hypercurious.notarastudio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/*.cjs",
+      "dist/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "asarUnpack": [
+      "dist/*.sf2",
+      "dist/*.sf3"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false,
+      "artifactName": "Notara-Studio-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "runAfterFinish": false
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vexflow-fonts/bravura": "^1.0.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.96.0",
+    "midi-file": "^1.2.4",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "spessasynth_core": "^4.4.16",
+    "typescript": "^7.1.2",
+    "vexflow": "^5.12.0"
+  }
+}
