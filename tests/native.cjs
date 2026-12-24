@@ -7,8 +7,9 @@ const assert=require('node:assert/strict')
 async function run(){
  const {profile,app,page}=await launch(undefined,['--mute-audio'])
  const file=path.join(profile,'Český test.mid')
+ const pid=await app.evaluate(({app})=>app.getAppMetrics().find(p=>p.type==='Browser').pid)
  const choose=async label=>{
-  const waiter=exec('uv',['run','python','tests/native.py',String(app.process().pid),file],{timeout:25000,windowsHide:true})
+  const waiter=exec('uv',['run','python','tests/native.py',String(pid),file],{timeout:25000,windowsHide:true})
   const click=page.getByRole('button',{name:label,exact:true}).click({timeout:26000})
   await Promise.all([waiter,click])
  }
