@@ -10,8 +10,11 @@ if not destination.is_relative_to(Path("scratch").resolve()) or destination.suff
 picker = Desktop(backend="win32").window(process=pid, class_name="#32770", visible_only=True)
 picker.wait("ready", timeout=12)
 # The standard file name combo is control 1148 in Windows Common Item Dialogs.
-field = picker.child_window(control_id=1148).child_window(class_name="Edit")
-field.wait("ready", timeout=4)
+time.sleep(.4)
+edits = [c for c in picker.descendants(class_name="Edit") if c.is_visible()]
+if len(edits) != 1:
+    raise RuntimeError([(c.class_name(), c.control_id(), c.parent().control_id()) for c in edits])
+field = edits[0]
 field.set_edit_text(str(destination))
 time.sleep(.2)
 picker.child_window(control_id=1, class_name="Button").click()
