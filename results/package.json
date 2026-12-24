@@ -1,0 +1,19 @@
+{
+  "installer": "Notara-Studio-Setup-1.0.0.exe",
+  "bytes": 150011480,
+  "sha256": "2210efdcfa5f1c6dc50532c5b8ba21780a2f89db87d59a27d65f596dd2111a3b",
+  "files": [
+    "desktop/main.cjs",
+    "desktop/preload.cjs",
+    "desktop/sessions.cjs",
+    "dist/Notices.txt",
+    "dist/app.css",
+    "dist/app.js",
+    "dist/bravura.woff2",
+    "dist/index.html",
+    "dist/studio.sf2",
+    "dist/worklet.js",
+    "package.json"
+  ],
+  "installedMatches": true
+}

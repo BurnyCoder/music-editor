@@ -1,0 +1,24 @@
+{
+  "snapshots": [
+    {
+      "cpuPercent": 11.02,
+      "summedWorkingSetMiB": 967
+    },
+    {
+      "cpuPercent": 9.58,
+      "summedWorkingSetMiB": 979
+    },
+    {
+      "cpuPercent": 11.64,
+      "summedWorkingSetMiB": 997
+    },
+    {
+      "cpuPercent": 10.56,
+      "summedWorkingSetMiB": 1011
+    },
+    {
+      "cpuPercent": 11.49,
+      "summedWorkingSetMiB": 1009
+    }
+  ]
+}

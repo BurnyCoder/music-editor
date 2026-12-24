@@ -1,0 +1,32 @@
+{
+  "platform": "win32",
+  "arch": "x64",
+  "when": "2026-12-24T14:42:46.552Z",
+  "checks": [
+    "Fresh startup with four parts",
+    "Staff entry appears in roll",
+    "Score pitch edit",
+    "Shared undo",
+    "Roll drag",
+    "Multiple staves",
+    "Resizable panels",
+    "Pattern link",
+    "Make unique",
+    "Undo relinks pattern",
+    "Independent mixer",
+    "Czech controls",
+    "MIDI copy and Unicode name",
+    "Real-time meter while playing",
+    "Restore mixer and draft",
+    "Clean MIDI reopen",
+    "Computer step entry",
+    "Virtual key step entry",
+    "Live recording",
+    "Drum grid toggles hit",
+    "Drum grid maps to notation",
+    "Drum pads",
+    "Local multitrack import",
+    "Local transport advances",
+    "Original unchanged"
+  ]
+}
