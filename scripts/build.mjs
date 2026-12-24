@@ -13,7 +13,7 @@ if(createHash('sha256').update(await readFile(bank)).digest('hex')!=='9575028c7a
 await mkdir('dist',{recursive:true})
 const opts={bundle:true,target:'chrome135',minify:true,legalComments:'eof',define:{'process.env.NODE_ENV':'"production"'}}
 await Promise.all([
- build({...opts,entryPoints:['src/app.tsx'],outfile:'dist/app.js',jsx:'automatic'}),
+ build({...opts,entryPoints:['src/app.tsx'],outfile:'dist/app.js',jsx:'automatic',external:['bravura.woff2']}),
  build({...opts,entryPoints:['src/worklet.ts'],outfile:'dist/worklet.js'}),
  copyFile(bank,'dist/studio.sf2'),copyFile('src/index.html','dist/index.html'),
  copyFile('node_modules/@vexflow-fonts/bravura/bravura.woff2','dist/bravura.woff2')
