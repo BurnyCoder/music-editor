@@ -400,6 +400,12 @@ header {
 }
 .track strong {
   flex: 1;
+  /* Fit longer translations in the existing row, even in the compact layout.
+     https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-clamp */
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 .track:hover {
   background: #272c39;

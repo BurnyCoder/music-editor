@@ -23,6 +23,7 @@ import {
 } from './song.ts'
 import { readMidi, saveMidi } from './midi.ts'
 import { Engine } from './audio.ts'
+import { instrumentName, trackName } from './track-names.ts'
 type Prefs = {
   cs: boolean
   layout: 'split' | 'tracks' | 'score'
@@ -67,12 +68,6 @@ declare global {
       recover(key: string): Promise<Result>
     }
   }
-}
-const labels: Record<Kind, [string, string]> = {
-  piano: ['Piano', 'Klavír'],
-  keyboard: ['Keyboard', 'Klávesy'],
-  drums: ['Drums', 'Bicí'],
-  bass: ['Bass', 'Basa'],
 }
 export const pads = [36, 38, 42, 46, 41, 45, 49, 51]
 export const padLabels = [
@@ -207,8 +202,8 @@ export class Editor {
     return this.right - this.left
   }
   l = (en: string, cs: string) => (this.p.cs ? cs : en)
-  names = (k: Kind) => labels[k][Number(this.p.cs)]
-  name = (t: Track) => t.name || this.names(t.kind)
+  names = (k: Kind) => instrumentName(k, this.p.cs)
+  name = (t: Track) => trackName(t, this.p.cs)
   pitch = (n: number) => pitchName(n, this.p.cs, this.p.flat)
   title = () => this.file.name || this.l('Untitled', 'Bez názvu')
   notes = (t = this.t) => notesOf(this.song, t, true)

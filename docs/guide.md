@@ -8,6 +8,8 @@ Run the Windows x64 installer. Choose the installation folder, finish setup and 
 
 Use **Open** for a local .mid or .midi file. The editor also accepts a MIDI file path as a launch argument when closed. No songs are bundled. You can start with the empty Piano, Keyboard, Drums and Bass parts. **+ Track** adds a part. Select the track header and choose an instrument above the score to replace its sound. The keyboard instrument uses an electric piano preset. Replacing the instrument simplifies that track to one program and channel. Use Undo to restore the import.
 
+In the current source build, choose **CS** to see recognized English track names in Czech. For example, `lead guitar` appears as **Sólová kytara**. Choose **EN** to see the original names again. Unrecognized names stay as written, and the language setting leaves the names in exported MIDI files unchanged.
+
 ## Enter and arrange
 
 - **Split** shows the arrangement, staff and roll. **Tracks first** and **Score first** have editor tabs. Drag the horizontal separators or the border beside the track names. Use Preferences to reset the panels, choose sharps or flats and select QWERTY or QWERTZ labels independently of language.

@@ -8,6 +8,8 @@ Spusťte instalační soubor pro Windows x64, zvolte složku a po dokončení ot
 
 Tlačítkem **CS** přepnete aplikaci do češtiny. Zvolte **Otevřít** a vyberte vlastní soubor .mid nebo .midi. Aplikace žádné skladby neobsahuje. Prázdná skladba má nástroje Klavír, Klávesy, Bicí a Basa. Klávesy používají zvuk elektrického piana. Volbou **+ Stopa** přidáte stopu. Změna nástroje v nabídce nad notami nastaví pro celou stopu jeden nástroj a kanál. Původní stav obnovíte příkazem Zpět.
 
+Ve verzi sestavené z aktuálního zdrojového kódu přepínač **CS** přeloží i známé anglické názvy importovaných stop. Například místo `lead guitar` uvidíte **Sólová kytara**. Tlačítkem **EN** zobrazíte původní názvy. Neznámé názvy zůstanou beze změny. Do souboru MIDI se vždy uloží původní názvy stop.
+
 ## Zápis a práce se stopami
 
 - V režimu **Rozdělit** vidíte stopy, notový zápis a klavírní mřížku najednou. V režimech **Stopy** a **Partitura** přepínáte mezi kartami. Velikost panelů upravíte přetažením oddělovače. V předvolbách lze obnovit velikosti panelů, zvolit křížky či béčka a přepnout popisky kláves mezi QWERTZ a QWERTY.
