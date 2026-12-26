@@ -15,6 +15,7 @@ Local drafts keep the editing context, including linked patterns and mix setting
 ## What you can do
 
 - Choose Split, Tracks first or Score first. Resize the panels and change language without changing note timing.
+- In the current source build, **CS** also translates [recognized imported track names](src/track-names.ts). **EN** and [MIDI exports](tests/track-names.test.ts) keep the original names.
 - Click or drag notes, enter chords in steps, record live keystrokes or edit a drum grid. Use quantization to deliberately align notes.
 - Move, split, trim and loop clips. Edit a linked pattern once or make a single repeat independent.
 - Set track and master volume, stereo position, mute and solo. Watch live signal meters while playing.
