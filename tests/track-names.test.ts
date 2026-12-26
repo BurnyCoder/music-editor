@@ -34,9 +34,10 @@ test('Czech track names follow the language switch and leave MIDI metadata intac
     }),
   )
   const song = readMidi(bytes)
-  assert.deepEqual(song.tracks.map((t) => trackName(t, true)), Object.values(names))
-  assert.deepEqual(song.tracks.map((t) => trackName(t, false)), Object.keys(names))
+  const displayed = (cs: boolean) => song.tracks.map((t) => trackName(t, cs))
+  assert.deepEqual(displayed(true), Object.values(names))
   assert.deepEqual(saveMidi(song), bytes)
+  assert.deepEqual(displayed(false), Object.keys(names))
 })
 
 test('Only whole labels match, and unnamed tracks still use their instrument', () => {
@@ -47,7 +48,7 @@ test('Only whole labels match, and unnamed tracks still use their instrument', (
     assert.equal(trackName({ ...t, name }, true), 'Sólové žestě')
     assert.equal(trackName({ ...t, name }, false), name)
   }
-  for (const name of ['Lead guitar 2', 'My drums', 'Varhany', 'constructor']) {
+  for (const name of ['Lead guitar 2', 'My drums', 'V o c a l s', 'Varhany', 'constructor']) {
     assert.equal(trackName({ ...t, name }, true), name)
   }
 })
